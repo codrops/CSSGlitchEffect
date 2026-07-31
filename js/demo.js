@@ -15,7 +15,14 @@
 	const current = navdemos.findIndex(el => el.classList.contains('demo--current'));
 	const navigate = (linkEl) => {
 		document.body.classList.remove('render');
-		document.body.addEventListener('transitionend', () => window.location = linkEl.href);
+
+		document.body.addEventListener(
+			'transitionend',
+			() => {
+				window.location.href = linkEl.href;
+			},
+			{ once: true }
+		);
 	};
 	navdemos.forEach(link => link.addEventListener('click', (ev) => {
 		ev.preventDefault();
@@ -38,5 +45,9 @@
 	imagesLoaded('.glitch__img', { background: true }, () => {
 		document.body.classList.remove('loading');
 		document.body.classList.add('imgloaded');
+	});
+		// fixes the navigation cache bug when the user presses "back".
+	window.addEventListener('pageshow', () => {
+		document.body.classList.add('render');
 	});
 }
